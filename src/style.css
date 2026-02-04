@@ -1,0 +1,106 @@
+/* 1. 基础重置：去掉 body 的 text-align: center，否则侧边栏文字会居中，很奇怪 */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f0f2f5;
+}
+
+/* 2. 宏观布局：左右结构 */
+#app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* 防止整页滚动，让局部滚动 */
+}
+
+/* 3. 左侧配置栏样式 */
+#config-container {
+  width: 320px;
+  min-width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #d1d5db;
+  overflow-y: auto; /* 只有侧边栏自己滚动 */
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+  z-index: 10;
+}
+
+/* 4. 右侧内容区样式 */
+.main-content {
+  flex: 1;
+  overflow-y: auto; /* 只有内容区自己滚动 */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 让标题和座位图在右侧居中 */
+}
+
+/* 5. 分区编辑器条目（侧边栏内部元素） */
+.area-editor-item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.area-header {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-left: 6px solid #ccc; /* 颜色由内联样式覆盖 */
+  font-weight: 500;
+}
+
+.area-header:hover {
+  background-color: #f9fafb;
+}
+
+.area-details {
+  padding: 15px;
+  background: #fdfdfd;
+  border-top: 1px solid #f3f4f6;
+}
+
+.row-edit-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* 6. 按钮通用基础样式 */
+button {
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: white;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+button:hover {
+  background: #f3f4f6;
+}
+
+#add-area-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  font-weight: 600;
+}
+
+/* 7. 输入框通用样式 */
+input[type="text"], input[type="number"] {
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 4px 8px;
+}
